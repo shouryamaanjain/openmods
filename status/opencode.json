@@ -1,5 +1,5 @@
 {
-  "tested": "v2.4.3",
+  "tested": "v2.4.4",
   "from": "v2.3.2",
   "recipe": "changed",
   "changes": [
@@ -22,5 +22,5 @@
     "packages/cli/script/build.ts: +    entrypoints: [\"./src/index.ts\", \"./src/photon-worker.ts\", \"./src/claude-folder-worker.ts\"],",
     "packages/cli/script/build.ts: +      irohBindingPlugin,"
   ],
-  "checked": "2026-11-29T20:14:01.830Z"
+  "checked": "2026-12-03T00:47:12.997Z"
 }
