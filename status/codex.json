@@ -1,5 +1,5 @@
 {
-  "tested": "rust-v0.173.0",
+  "tested": "rust-v0.174.0",
   "from": "rust-v0.162.1",
   "recipe": "changed",
   "changes": [
@@ -100,5 +100,5 @@
     "scripts/codex_package/cargo.py: +        binaries.append(\"codex-exec-server\")",
     "scripts/codex_package/cargo.py: +        outputs.exec_server_bin,"
   ],
-  "checked": "2026-12-02T02:27:12.810Z"
+  "checked": "2026-12-04T02:21:33.439Z"
 }
