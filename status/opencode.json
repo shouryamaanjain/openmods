@@ -1,8 +1,24 @@
 {
-  "tested": "v2.4.4",
+  "tested": "v2.4.5",
   "from": "v2.3.2",
   "recipe": "changed",
   "changes": [
+    "packages/cli/script/build.ts: +import { resolveRipgrep } from \"./ripgrep\"",
+    "packages/cli/script/build.ts: +// For builds without network access that put their own rg on PATH, such as Nix.",
+    "packages/cli/script/build.ts: +const skipRipgrep = process.argv.includes(\"--skip-ripgrep\")",
+    "packages/cli/script/build.ts: +  const ripgrep = skipRipgrep ? undefined : await resolveRipgrep(item)",
+    "packages/cli/script/build.ts: +  const ripgrepPlugin: BunPlugin = {",
+    "packages/cli/script/build.ts: +    name: \"ripgrep-binary\",",
+    "packages/cli/script/build.ts: +    setup(build) {",
+    "packages/cli/script/build.ts: +      build.onLoad({ filter: /ripgrep[/\\\\]bundled\\.ts$/ }, () => ({",
+    "packages/cli/script/build.ts: +        loader: \"js\",",
+    "packages/cli/script/build.ts: +        contents: ripgrep",
+    "packages/cli/script/build.ts: +          ? `import file from ${JSON.stringify(ripgrep.path.replaceAll(\"\\\\\", \"/\"))} with { type: \"file\" }",
+    "packages/cli/script/build.ts: +export default { path: file, sha256: ${JSON.stringify(ripgrep.sha256)} }`",
+    "packages/cli/script/build.ts: +          : \"export default undefined\",",
+    "packages/cli/script/build.ts: +      }))",
+    "packages/cli/script/build.ts: +    },",
+    "packages/cli/script/build.ts: +  }",
     "packages/cli/script/build.ts: +  // The machine link's Iroh binding: this target's native package is embedded, and a target with none (Intel Macs)",
     "packages/cli/script/build.ts: +  // gets `undefined`, which the server takes as Iroh being unavailable.",
     "packages/cli/script/build.ts: +  const irohPackage =",
@@ -20,7 +36,8 @@
     "packages/cli/script/build.ts: +  }",
     "packages/cli/script/build.ts: -    entrypoints: [\"./src/index.ts\", \"./src/photon-worker.ts\"],",
     "packages/cli/script/build.ts: +    entrypoints: [\"./src/index.ts\", \"./src/photon-worker.ts\", \"./src/claude-folder-worker.ts\"],",
-    "packages/cli/script/build.ts: +      irohBindingPlugin,"
+    "packages/cli/script/build.ts: +      irohBindingPlugin,",
+    "packages/cli/script/build.ts: +      ripgrepPlugin,"
   ],
-  "checked": "2026-12-03T00:47:12.997Z"
+  "checked": "2026-12-05T00:33:35.938Z"
 }
