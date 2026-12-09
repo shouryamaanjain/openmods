@@ -1,5 +1,5 @@
 {
-  "tested": "v2.5.0",
+  "tested": "v2.5.1",
   "from": "v2.3.2",
   "recipe": "changed",
   "changes": [
@@ -39,5 +39,5 @@
     "packages/cli/script/build.ts: +      irohBindingPlugin,",
     "packages/cli/script/build.ts: +      ripgrepPlugin,"
   ],
-  "checked": "2026-12-09T05:17:30.645Z"
+  "checked": "2026-12-09T21:15:19.001Z"
 }
