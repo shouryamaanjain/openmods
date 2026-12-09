@@ -1,17 +1,21 @@
 {
-  "tested": "v0.0.19",
+  "tested": "v0.0.20",
   "from": "v0.0.17",
   "recipe": "changed",
   "changes": [
     "build.zig.zon: -    .minimum_zig_version = \"0.17.0\",",
     "build.zig.zon: +    .minimum_zig_version = \"0.17.1\",",
+    "build.zig: -const app_version = readAppVersion(b);",
+    "build.zig: -fn readAppVersion(b: *std.Build) []const u8 {",
     "build.zig: +const libfx_symbols = b.option(",
     "build.zig: +const test_filters = b.option([]const []const u8, \"test-filter\", \"Only build and run unit tests whose names contain one of these\") orelse &.{};",
     "build.zig: +const flight_recorder_lab = b.addExecutable(.{",
     "build.zig: +const grep_bench = b.addExecutable(.{",
     "build.zig: +const value = b.option(",
+    "build.zig: +const root = b.option(",
+    "build.zig: +const lab = b.addExecutable(.{",
     ".github/workflows/release.yml: -version: \"0.17.0\"",
     ".github/workflows/release.yml: +version: \"0.17.1\""
   ],
-  "checked": "2026-12-08T19:12:00.901Z"
+  "checked": "2026-12-09T23:14:13.000Z"
 }
