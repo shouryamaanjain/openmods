@@ -1,5 +1,5 @@
 {
-  "tested": "v2.6.1",
+  "tested": "v2.6.3",
   "from": "v2.3.2",
   "recipe": "changed",
   "changes": [
@@ -105,5 +105,5 @@
     "turbo.json: +      \"dependsOn\": [\"transit\"],",
     "turbo.json: +      \"outputs\": []"
   ],
-  "checked": "2026-12-17T13:14:50.807Z"
+  "checked": "2026-12-17T21:12:00.614Z"
 }
